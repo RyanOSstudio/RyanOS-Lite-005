@@ -1,0 +1,85 @@
+﻿---
+title: Configuration
+description: Applies some RyanOS configurations
+privilege: TrustedInstaller
+actions:
+
+  - !stage: {status: '创建 RyanOS 服务备份'}
+  - !ps:
+    command: >-
+      .\BACKUP.ps1 -FilePath """$([Environment]::GetFolderPath('Windows'))\RExtra\PbXServices.reg"""
+    wait: true
+    exeDir: true
+  - !stage: {status: "删除日志"}
+  - !exec:
+    exeDir: true
+    exe: "PowerShell"
+    args: '-NoP -ExecutionPolicy Bypass -File CLEANER.ps1'
+
+  - !stage: {status: "完成工作"}
+  - !ps: {command: 'Get-ScheduledTask -TaskPath "\Microsoft\Office\*" | Disable-ScheduledTask'}
+  - !ps:
+    command: '.\SHORTCUTS.ps1'
+    exeDir: true
+    runas: currentUserElevated
+    wait: true
+
+  # 先拿到 C:\Windows\Web 的写入权限（该目录默认 TrustedInstaller 所有，Administrators 只有读取权 → robocopy 会 Access denied 卡住）
+  - !ps:
+    command: 'takeown /f $env:systemroot\Web /r /d y | Out-Null; icacls $env:systemroot\Web /grant ''Administrators:F'' /t /c /q | Out-Null'
+    exeDir: true
+    wait: true
+    option: "apply-theme"
+
+  - !shell:
+    exeDir: true
+    command: 'robocopy "Web" "%systemroot%\Web" /E /PURGE /IM /IT /NP /R:1 /W:1'
+    ignoreErrors: true
+    timeout: 60000
+    option: "apply-theme"
+
+  - !ps:
+    command: '.\WALLPAPER.ps1 -Mode Desktop -ImagePath $env:systemroot\Web\Wallpaper\Windows\img19.jpg'
+    exeDir: true
+    runas: currentUserElevated
+    option: "apply-theme"
+
+  - !ps:
+    command: '.\WALLPAPER.ps1 -Mode Lockscreen -ImagePath $env:systemroot\Web\Screen\img101.jpg'
+    exeDir: true
+    runas: currentUserElevated
+    option: "apply-theme"
+
+  - !exec:
+    exeDir: true
+    exe: "STARTMENU.cmd"
+    option: "remove-pinned-items-startmenu"
+
+  # An attempt to fix user login problem
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'dontdisplaylastusername', type: REG_DWORD, data: '0'}
+  - !shell: {command: 'schtasks /create /ru SYSTEM /rl HIGHEST /sc ONSTART /tn LogonFix /tr "cmd.exe /c reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System /v dontdisplaylastusername /t REG_DWORD /d 0 /f & schtasks /delete /tn LogonFix /f" /f'}
+
+    # Necessary to refresh start menu entries etc.
+  - !storeapp: {operation: clearCache, name: '*Client.CBS*'}
+  - !storeapp: {operation: clearCache, name: '*StartMenuExperienceHost*', option: "remove-pinned-items-startmenu"}
+  - !storeapp: {operation: clearCache, name: '*Windows.Search*'}
+  - !storeapp: {operation: clearCache, name: '*TCUI*'}
+    # Workaround for KGL versions to match
+  - !storeapp: {operation: clearCache, name: '*XboxGameCallableUI*'}
+  - !storeapp: {operation: clearCache, name: '*XboxGameOverlay*'}
+  - !storeapp: {operation: clearCache, name: '*XboxGamingOverlay*'}
+  - !storeapp: {operation: clearCache, name: '*XboxIdentityProvider*'}
+  - !storeapp: {operation: clearCache, name: '*XboxSpeechToTextOverlay*'}
+  - !stage: {status: "部署完成"}
+  - !shell:
+    exeDir: true
+    command: 'if not exist "%SystemRoot%\RyanOS" mkdir "%SystemRoot%\RyanOS" & copy /y "tools\postdeploy.exe" "%SystemRoot%\RyanOS\RyanOSLite.exe"'
+    wait: true
+    ignoreErrors: true
+  - !ps:
+    command: 'reg add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /v RyanOSLiteThanks /t REG_EXPAND_SZ /d "\"%SystemRoot%\RyanOS\RyanOSLite.exe\"" /f'
+    runas: currentUserElevated
+    wait: true
+    ignoreErrors: true
+  - !stage: {status: "清理部署残留"}
+  - !shell: {command: 'rmdir /s /q "%SystemRoot%\pows" 2>nul & rmdir /s /q "%SystemRoot%\Tools" 2>nul', ignoreErrors: true}

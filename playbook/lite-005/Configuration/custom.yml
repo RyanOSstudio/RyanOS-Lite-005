@@ -1,0 +1,29 @@
+---
+title: Root
+description: RyanOS configuration
+actions:
+  - !ps: 
+    command: >-
+      powercfg /x monitor-timeout-ac 0;
+      powercfg /x monitor-timeout-dc 0;
+      powercfg /x disk-timeout-ac 0;
+      powercfg /x disk-timeout-dc 0;
+      powercfg /x standby-timeout-ac 0;
+      powercfg /x standby-timeout-dc 0;
+      powercfg /x hibernate-timeout-ac 0;
+      powercfg /x hibernate-timeout-dc 0;
+
+  - !shell:
+    exeDir: true
+    command: 'robocopy "pows" "%systemroot%\pows" /E /IM /IT /NP'
+    wait: true
+
+tasks:
+  - system\start.yml
+  - system\software.yml
+  - system\app-win32.yml
+  - system\appx.yml
+  - system\services.yml
+  - system\tweaks.yml
+  - system\scripts.yml
+  - system\config.yml

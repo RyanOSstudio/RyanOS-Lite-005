@@ -1,0 +1,62 @@
+---
+title: configure-search-and-cortana
+description: configure-search-and-cortana
+privilege: TrustedInstaller
+actions:
+
+    # ============
+    # === Main ===
+    # ============
+    # === Add primary intranet search location
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'PrimaryIntranetSearchScopeUrl', type: REG_SZ, data: 'http://www.bing.com/search?q={searchTerms}'}
+    # === Add secondary intranet search locations
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'SecondaryIntranetSearchScopeUrl', type: REG_SZ, data: 'https://baidu.com/?kae=t&q={searchTerms}'}
+    # === Allow Cloud Search - User Selected
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowCloudSearch', type: REG_DWORD, data: '2'}
+    # === Allow Cortana above lock screen - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowCortanaAboveLock', type: REG_DWORD, data: '0'}
+    # === Allow Cortana - Disabled
+    # ------> Once again 1 = Enabled; 0 = enabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowCortana', type: REG_DWORD, data: '1'}
+    # === Allow Cortana Page in OOBE on an AAD account - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowCortanaInAAD', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowCortanaInAADPathOOBE', type: REG_DWORD, data: '0'}
+    # === Allow search and Cortana to use location - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowSearchToUseLocation', type: REG_DWORD, data: '0'}
+    # === Don't search the web or display web results in Search - Enabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'ConnectedSearchUseWeb', type: REG_DWORD, data: '0'}
+    # === Don't search the web or display web results in Search over metered connections - Enabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'ConnectedSearchUseWebOverMeteredConnections', type: REG_DWORD, data: '0'}
+    # === Do not allow web search - Enabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'DisableWebSearch', type: REG_DWORD, data: '1'}
+    # === Set the SafeSearch setting for Search - Off (Disabled)
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'ConnectedSearchSafeSearch', type: REG_DWORD, data: '3'}
+    # === Set what information is shared in Search - Anonymous info
+    # ------> Anonymous info: Share usage information but don't share search history, Microsoft account info or specific location.
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'ConnectedSearchPrivacy', type: REG_DWORD, data: '3'}
+    # =============
+    # === Extra ===
+    # =============
+    # === Automatic Update of Speech Data - Off
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Speech_OneCore\Preferences', value: 'ModelDownloadAllowed', type: REG_DWORD, data: '0'}
+    # === Cortana on Lock Screen - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Speech_OneCore\Preferences', value: 'VoiceActivationEnableAboveLockscreen', type: REG_DWORD, data: '0'}
+    # === Respect Power Settings when Indexing - Enabled
+  - !regval: {path: 'HKLM\Software\Microsoft\Windows Search\Gather\Windows\SystemIndex', value: 'RespectPowerModes', type: REG_DWORD, data: '1'}
+    # === Prevent indexing when running on battery power to conserve energy - Enabled
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'PreventIndexOnBattery', type: REG_DWORD, data: '1'}
+    # ============
+    # === Deep ===
+    # ============
+  - !regval: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search', value: 'SearchboxTaskbarMode', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search', value: 'CortanaInAmbientMode', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search', value: 'HistoryViewEnabled', type: REG_DWORD, data: '0', option: "deep-opt"} 
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search', value: 'HasAboveLockTips', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings', value: 'SafeSearchMode', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AllowIndexingEncryptedStoresOrItems', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search', value: 'AlwaysUseAutoLangDetection', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Speech_OneCore\Preferences', value: 'VoiceActivationDefaultOn', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Search\Gather\Windows\SystemIndex', value: 'EnableFindMyFiles', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {path: 'HKU\S-1-5-18\SOFTWARE\Microsoft\Windows\CurrentVersion\Search', value: 'SearchboxTaskbarMode', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {path: 'HKU\S-1-5-18\SOFTWARE\Policies\Microsoft\Windows\Explorer', value: 'DisableNotificationCenter', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {path: 'HKU\S-1-5-18\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'ShowCortanaButton', type: REG_DWORD, data: '0', option: "deep-opt"}

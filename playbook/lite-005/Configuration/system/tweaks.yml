@@ -1,0 +1,19 @@
+﻿---
+title: Registry
+description: RyanOS registry configuration
+privilege: TrustedInstaller
+actions: 
+  - !stage: {status: "应用调整"}
+features:
+  - system\tweaks\configure-defender.yml
+  - system\tweaks\performance-settings.yml
+  - system\tweaks\configure-privacy.yml
+  - system\tweaks\configure-misc.yml
+  - system\tweaks\configure-qol.yml
+  - system\tweaks\others\import-file-asso.yml
+  - system\tweaks\others\configure-dwm-explorer-theme.yml
+  - system\tweaks\others\configure-oem-information.yml
+  - system\tweaks\others\configure-search-and-cortana.yml
+  - system\tweaks\others\configure-start-menu-and-taskbar-notifications.yml
+  - system\tweaks\others\deep-reg-tweaks.yml
+  - system\tweaks\others\power-unlock.yml

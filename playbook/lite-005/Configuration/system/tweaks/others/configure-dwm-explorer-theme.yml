@@ -1,0 +1,114 @@
+---
+title: dwm-explorer-theme
+description: dwm-explorer-theme
+privilege: TrustedInstaller
+actions:
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer', value: 'AlwaysUnloadDLL', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer', value: 'AlwaysUnloadDLL', type: REG_DWORD, data: '1'}
+
+#inadvset
+  - !regval: {scope: CurrentUser, path: 'HKCU\Control Panel\Desktop', value: 'UserPreferencesMask', type: REG_BINARY, data: '9012038010000000'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Control Panel\Desktop\WindowMetrics', value: 'MinAnimate', type: REG_SZ, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'ListviewAlphaSelect', type: REG_DWORD, data: '0'}
+#taskbar
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarDa', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarMn', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarAl', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'ShowTaskViewButton', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'ListviewShadow', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarAnimations', type: REG_DWORD, data: '0'}
+#explorer
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'HideFileExt', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'DisallowShaking', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'HideFileExt', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'Hidden', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'ShowCopilotButton', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'Start_IrisRecommendations', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'Start_AccountNotifications', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'UseCompactMode', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'NoLowDiskSpaceChecks', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager', value: 'EnthusiastMode', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer', value: 'Max Cached Icons', type: REG_DWORD, data: '4096', option: "deep-opt"}
+  - !regval: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarGlomLevel', type: REG_DWORD, data: '2', option: "deep-opt"}
+  - !regval: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'NavPaneShowAllFolders', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\DWM', value: 'EnableAeroPeek', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'ShowCortanaButton', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer', value: 'EnableAutoTray', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'HideSCAMeetNow', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarMn', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Policies\Microsoft\Windows\Explorer', value: 'DisableSearchBoxSuggestions', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization', value: 'RestrictImplicitTextCollection', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization', value: 'RestrictImplicitInkCollection', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore', value: 'AcceptedPrivacyPolicy', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore', value: 'HarvestContacts', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Personalization\Settings', value: 'AcceptedPrivacyPolicy', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Policies\Microsoft\Windows\Explorer', value: 'DisableSearchBoxSuggestions', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization', value: 'RestrictImplicitTextCollection', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization', value: 'RestrictImplicitInkCollection', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore', value: 'AcceptedPrivacyPolicy', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore', value: 'HarvestContacts', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Personalization\Settings', value: 'AcceptedPrivacyPolicy', type: REG_DWORD, data: '0', option: "deep-opt"}
+  #restorew10
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Classes\CLSID\{2aa9162e-c906-4dd9-ad0b-3d24a8eef5a0}'
+    value: ''
+    data: 'CLSID_ItemsViewAdapter'
+    type: REG_SZ
+    option: "restore-w10explorer"
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Classes\CLSID\{2aa9162e-c906-4dd9-ad0b-3d24a8eef5a0}\InProcServer32'
+    value: ''
+    data: 'C:\Windows\System32\Windows.UI.FileExplorer.dll_'
+    type: REG_SZ
+    option: "restore-w10explorer"
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Classes\CLSID\{2aa9162e-c906-4dd9-ad0b-3d24a8eef5a0}\InProcServer32'
+    value: 'ThreadingModel'
+    data: 'Apartment'
+    type: REG_SZ
+    option: "restore-w10explorer"
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Classes\CLSID\{6480100b-5a83-4d1e-9f69-8ae5a88e9a33}'
+    value: ''
+    data: 'File Explorer Xaml Island View Adapter'
+    type: REG_SZ
+    option: "restore-w10explorer"
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Classes\CLSID\{6480100b-5a83-4d1e-9f69-8ae5a88e9a33}\InProcServer32'
+    value: ''
+    data: 'C:\Windows\System32\Windows.UI.FileExplorer.dll_'
+    type: REG_SZ
+    option: "restore-w10explorer"
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Classes\CLSID\{6480100b-5a83-4d1e-9f69-8ae5a88e9a33}\InProcServer32'
+    value: 'ThreadingModel'
+    data: 'Apartment'
+    type: REG_SZ
+    option: "restore-w10explorer"
+#darkmode
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'AppsUseLightTheme', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'SystemUsesLightTheme', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Search', value: 'SearchboxTaskbarMode', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'AllowOnlineTips', type: REG_DWORD, data: '0'}
+# === Folders in MyComputer - Deleted
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{088e3905-0323-4b02-9826-5d99428e115f}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{1CF1260C-4DD0-4ebb-811F-33C572699FDE}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{24ad3ad4-a569-4530-98e1-ab02f9417aa8}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{374DE290-123F-4565-9164-39C4925E467B}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{3ADD1653-EB32-4cb0-BBD7-DFA0ABB5ACCA}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{3dfdf296-dbec-4fb4-81d1-6a3438bcf4de}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{A0953C92-50DC-43bf-BE83-3742FED03C9C}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{A8CDFF1C-4878-43be-B5FD-F8091C1C60D0}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{d3162b92-9365-467a-956b-92703aca08af}', operation: delete, option: "deep-opt"}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{f86fa3ab-70d2-4fc7-9c99-fcbf05467f3a}', operation: delete, option: "deep-opt"}
+# === AutoRun - Disabled
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'NoDriveTypeAutoRun', type: REG_DWORD, data: '181', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers', value: 'DisableAutoplay', type: REG_DWORD, data: '1', option: "deep-opt"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'NoAutorun', type: REG_DWORD, data: '1', option: "deep-opt"}

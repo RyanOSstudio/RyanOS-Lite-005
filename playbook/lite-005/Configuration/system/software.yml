@@ -1,0 +1,25 @@
+---
+title: Software
+description: Installs preferred softwares 
+privilege: TrustedInstaller
+actions:
+    # Initial software
+    # Visual C++ Runtimes, DirectX
+  - !stage: {status: '安装运行库', option: "install-rtm"}
+  - !ps:
+    command: '.\RUNTIME.ps1'
+    exeDir: true
+    wait: true
+    runas: currentUserElevated
+    option: 'install-rtm'
+
+    # NanaZip
+  - !stage: {status: '安装 NanaZip', option: "install-7z"}
+  - !ps:
+    command: '.\SOFTWARE.ps1 -NanaZip'
+    exeDir: true
+    wait: true
+    runas: currentUserElevated
+    option: 'install-7z'
+
+    # Browsers

@@ -1,0 +1,57 @@
+---
+title: Defender
+actions:
+# ============= Windows Defender =============
+  - !stage: {status: '禁用 Windows Defender', option: 'defender-disable'}
+  - !kill: {name: "NisSrv", option: 'defender-disable'}
+  - !kill: {name: "SecurityHealthHost", option: 'defender-disable'}
+  - !kill: {name: "SecurityHealthService", option: 'defender-disable'}
+  - !kill: {name: "SecurityHealthSystray", option: 'defender-disable'}
+  - !kill: {name: "SkypeBackgroundHost", option: 'defender-disable'}
+  - !kill: {name: "MsMpEng", option: 'defender-disable'}
+  - !kill: {name: "msiexec", option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Defender\Features', value: 'TamperProtection', data: '4', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Defender\Real-Time Protection', value: 'DisableRealtimeMonitoring', data: '1', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet', value: 'SpyNetReporting', data: '0', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet', value: 'SubmitSamplesConsent', data: '0', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender', value: 'DisableAntiSpyware', data: '1', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\Real-Time Protection', value: 'DisableOnAccessProtection', data: '1', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection', value: 'DisableScanOnRealtimeEnable', data: '1', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection', value: 'DisableBehaviorMonitoring', data: '1', type: REG_DWORD, option: 'defender-disable'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer', value: 'SmartScreenEnabled', data: 'Off', type: REG_SZ, option: 'defender-disable'}
+
+  - !schedule:
+    path: "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Cache Maintenance"
+    option: 'defender-disable'
+    operation: delete
+  - !schedule:
+    path: "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Cleanup"
+    option: 'defender-disable'
+    operation: delete
+  - !schedule:
+    path: "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Scheduled Scan"
+    option: 'defender-disable'
+    operation: delete
+  - !schedule:
+    path: "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Verification"
+    option: 'defender-disable'
+    operation: delete
+#hide-unused-pages
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Family options'
+    value: 'UILockdown'
+    data: '1'
+    type: REG_DWORD
+    option: "defender-disable"
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device performance and health'
+    value: 'UILockdown'
+    data: '1'
+    type: REG_DWORD
+    option: "defender-disable"
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Account protection'
+    value: 'UILockdown'
+    data: '1'
+    type: REG_DWORD
+    option: "defender-disable"

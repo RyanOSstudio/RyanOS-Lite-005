@@ -1,0 +1,155 @@
+---
+title: Misc
+actions:
+  - !stage: {status: '应用杂项调整'}
+#components
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy', value: 'VerifiedAndReputablePolicyState', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run', value: 'Microsoft Edge Update', operation: delete}
+  - !files:
+    path: "%ProgramFiles(x86)%\\Internet Explorer"
+  - !files:
+    path: "%ProgramW6432%\\Internet Explorer"
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Font Drivers', value: 'Adobe Type Manager', operation: delete}
+#configtime
+  - !svc: {name: 'w32time', operation: start, ignoreErrors: true}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DateTime\Servers', value: '', type: REG_SZ, data: '1'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DateTime\Servers', value: '1', type: REG_SZ, data: 'pool.ntp.org'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DateTime\Servers', value: '2', type: REG_SZ, data: 'time.windows.com'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DateTime\Servers', value: '3', type: REG_SZ, data: 'time.nist.gov'}
+  - !exec: {exe: 'w32tm', args: '/config /update'}
+  - !exec: {exe: 'w32tm', args: '/resync /nowait', wait: false, ignoreErrors: true}
+
+  - !regval:
+    path: 'HKLM\System\ControlSet001\Services\W32Time\Parameters'
+    value: 'Type'
+    data: 'NoSync'
+    type: REG_SZ
+#dont-sync-settings-over-metered-connections
+  - !regval:
+    path: 'HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\UEV\Agent\Configuration'
+    value: 'SyncOverMeteredNetwork'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\UEV\Agent\Configuration'
+    value: 'SyncOverMeteredNetwork'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\UEV\Agent\Configuration'
+    value: 'SyncOverMeteredNetworkWhenRoaming'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\UEV\Agent\Configuration'
+    value: 'SyncOverMeteredNetworkWhenRoaming'
+    data: '0'
+    type: REG_DWORD
+#disabledeviceencryption
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\BitLocker'
+    value: 'PreventDeviceEncryption'
+    data: '1'
+    type: REG_DWORD
+#disabledmaremapping
+  - !shell:
+    command: 'for /f %i in (''reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services" /s /f "DmaRemappingCompatible" ^| find /i "Services\" '') do Reg.exe add "%i" /v "DmaRemappingCompatible" /t REG_DWORD /d "0" /f'
+    exeDir: true
+    wait: true
+    runas: currentUserElevated
+#disable-enumeration-policy-for-external-devices
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\default\DmaGuard\DeviceEnumerationPolicy'
+    value: 'value'
+    data: '2'
+    type: REG_DWORD
+#disablesmartcard
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\ScPnP'
+    value: 'EnableScPnP'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\ScPnP'
+    value: 'EnableScPnP'
+    data: '0'
+    type: REG_DWORD
+#rebuildperfcounters
+  - !exec: {exe: 'lodctr', args: '/r'}
+#steam
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Software\Valve\Steam'
+    value: 'DPIScaling'
+    data: '0'
+    type: REG_DWORD
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Software\Valve\Steam'
+    value: 'StartupMode'
+    data: '7'
+    type: REG_DWORD
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Software\Valve\Steam'
+    value: 'SmoothScrollWebViews'
+    data: '0'
+    type: REG_DWORD
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Software\Valve\Steam'
+    value: 'GPUAccelWebViewsV3'
+    data: '0'
+    type: REG_DWORD
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Software\Valve\Steam'
+    value: 'H264HWAccel'
+    data: '0'
+    type: REG_DWORD
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Software\Valve\Steam'
+    value: 'OverlayScaleInterface'
+    data: '0'
+    type: REG_DWORD
+#disablemouseaccel
+  - !regval: {scope: CurrentUser, path: 'HKCU\Control Panel\Mouse', value: 'MouseSpeed', type: REG_SZ, data: '0', option: 'mouse-throttle'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Control Panel\Mouse', value: 'MouseThreshold1', type: REG_SZ, data: '0', option: 'mouse-throttle'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Control Panel\Mouse', value: 'MouseThreshold2', type: REG_SZ, data: '0', option: 'mouse-throttle'}
+#mousethrottle //cred eskezje
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Control Panel\Mouse'
+    value: 'RawMouseThrottleEnabled'
+    data: '1'
+    type: REG_DWORD
+    option: 'mouse-throttle'
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Control Panel\Mouse'
+    value: 'RawMouseThrottleForced'
+    data: '1'
+    type: REG_DWORD
+    option: 'mouse-throttle'
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Control Panel\Mouse'
+    value: 'RawMouseThrottleDuration'
+    data: '20'
+    type: REG_DWORD
+    option: 'mouse-throttle'
+  - !regval
+    scope: CurrentUser
+    path: 'HKCU\Control Panel\Mouse'
+    value: 'RawMouseThrottleLeeway'
+    data: '0'
+    type: REG_DWORD
+    option: 'mouse-throttle'
+#enablesudo
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Sudo'
+    value: 'Enabled'
+    data: '1'
+    type: REG_DWORD
+    builds: [ '>=26100' ]

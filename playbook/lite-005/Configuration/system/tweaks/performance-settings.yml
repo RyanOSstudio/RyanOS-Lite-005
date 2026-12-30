@@ -1,0 +1,432 @@
+﻿---
+title: Performance
+actions:
+  - !stage: {status: '应用性能调整'}
+#bcdedit
+  - !exec: {exe: 'bcdedit', args: '/set bootmenupolicy Legacy'}
+  - !exec: {exe: 'bcdedit', args: '/deletevalue useplatformclock'}
+  - !exec: {exe: 'bcdedit', args: '/set disabledynamictick yes'}
+  - !exec: {exe: 'bcdedit', args: '/deletevalue useplatformtick'}
+  - !exec: {exe: 'bcdedit', args: '/set {current} nx optin', option: "deep-opt"}
+  - !exec: {exe: 'bcdedit', args: '/set {current} recoveryenabled no', option: "deep-opt"}
+  - !exec: {exe: 'bcdedit', args: '/set {current} disableelamdrivers yes', option: "deep-opt"}
+  - !exec: {exe: 'bcdedit', args: '/set {current} integrityservices disable', option: "deep-opt"}
+  - !exec: {exe: 'powercfg', args: '-h off'}
+#
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows', value: 'RITdemonTimerPowerSaveElapse', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows', value: 'RITdemonTimerPowerSaveCoalescing', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows', value: 'ProcessDCEsInUseThreshold', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows', value: 'DesktopHeapLogging', type: REG_DWORD, data: '0'}
+#powersettings
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'EnergyEstimationEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'EventProcessorEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'FxAccountingTelemetryDisabled', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'DeepIoCoalescingEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'ThermalTelemetryVerbosity', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'StandbyConnectivityGracePeriod', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'EnforceAusterityMode', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'HeteroMultiClassParkingEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'HibernateEnabledDefault', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'SleepstudyAccountingEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'HiberbootEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'CoalescingFlushInterval', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'CoalescingTimerInterval', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'MSDisabled', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'IdleProcessorsRequireQosManagement', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'DisableInboxPepGeneratedConstraints', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power', value: 'IgnoreCsComplianceCheck', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters\Device', value: 'IdlePowerMode', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters\Device', value: 'DisableDSTThrottle', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Storage', value: 'StorageD3InModernStandby', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling', value: 'PowerThrottlingOff', type: REG_DWORD, data: '1'}
+#session manager
+  #kernel
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'
+    value: 'DpcQueueDepth'
+    data: '1'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'
+    value: 'DisableLightWeightSuspend'
+    data: '1'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'
+    value: 'SerializeTimerExpiration'
+    data: '1'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'
+    value: 'KernelSEHOPEnabled'
+    data: '0'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager'
+    value: 'SelfHealingEnabled'
+    data: '0'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager'
+    value: 'VirtualizationEnabled'
+    data: '0'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'
+    value: 'EnableWerUserReporting'
+    data: '0'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  - !regval
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'
+    value: 'SeLpacEnableWatsonReporting'
+    data: '0'
+    type: REG_DWORD
+    option: 'tweak-kernel'
+  #powersavings
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power'
+    value: 'HiberbootEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power\PowerThrottling'
+    value: 'PowerThrottlingOff'
+    data: '1'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager'
+    value: 'FastBoot'
+    data: '0'
+    type: REG_DWORD
+#firewall
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfile', value: 'DisableNotifications', type:  REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\DomainProfile', value: 'DisableNotifications', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile', value: 'DisableNotifications', type: REG_DWORD, data: '1'}
+#disableautomaticmaintenance
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance'
+    value: 'MaintenanceDisabled'
+    data: '1'
+    type: REG_DWORD
+    option: 'disable-automain'
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\ScheduledDiagnostics'
+    value: 'EnabledExecution'
+    data: '0'
+    type: REG_DWORD
+    option: 'disable-automain'
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Task Scheduler\Maintenance'
+    value: 'WakeUp'
+    data: '0'
+    type: REG_DWORD
+    option: 'disable-automain'
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\ScheduledDiagnostics'
+    value: 'EnabledExecution'
+    data: '0'
+    type: REG_DWORD
+    option: 'disable-automain'
+# === Disable Background disk defragmentation.
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Dfrg\BootOptimizeFunction', value: 'Enable', type: REG_SZ, data: 'N'}
+# === Disable Background auto-layout
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OptimalLayout', value: 'EnableAutoLayout', type: REG_DWORD, data: '0'}
+#disablegamemode
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\SOFTWARE\Microsoft\GameBar'
+    value: 'AllowAutoGameMode'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\SOFTWARE\Microsoft\GameBar'
+    value: 'AutoGameModeEnabled'
+    data: '0'
+    type: REG_DWORD
+#disablehesp
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\KernelShadowStacks', value: 'Enabled', type: REG_DWORD, data: '0', option: 'deep-opt'}
+#disablehipmdipmhddparking
+  - !ps:
+    command: '$names=''EnableHIPM'',''EnableDIPM'',''EnableHDDParking''; foreach($k in (Get-ChildItem ''Registry::HKLM\SYSTEM\CurrentControlSet\Services'' -Recurse -ErrorAction SilentlyContinue)){ try { $m=$k.GetValueNames() | Where-Object { $names -contains $_ }; foreach($n in $m){ Set-ItemProperty -Path $k.PSPath -Name $n -Value 0 -Type DWord -ErrorAction SilentlyContinue } } catch {} }'
+    wait: true
+    runas: currentUserElevated
+    option: 'deep-opt'
+#disablelsaprotection
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Lsa', value: 'RunAsPPL', type: REG_DWORD, data: '0', option: 'deep-opt'}
+#disablemobsync
+  - !shell:
+    command: 'ren %windir%\system32\mobsync.exe mobsync.old'
+    exeDir: true
+    wait: true
+  - !exec: {exe: 'taskkill', args: '/im mobsync.exe /f '}
+#disablescheduledtasks
+  - !schedule: {path: '\Microsoft\Windows\Sysmain\ResPriStaticDbSync', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Application Experience\SdbinstMergeDbTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\PushToInstall\Registration', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\NetTrace\GatherNetworkInfo', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Storage Tiers Management\Storage Tiers Management Initialization', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\SpacePort\SpaceAgentTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Autochk\Proxy', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Kernel\La57Cleanup', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Task Manager\Interactive', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\ReFsRedupSvc\Initialization', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Printing\EduPrintProv', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Printing\PrintJobCleanupTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\SpacePort\SpaceManagerTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Flighting\OneSettings\RefreshCache', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Containers\CmCleanup', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\ApplicationData\CleanupTemporaryState', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Security\Pwdless\IntelligentPwdlessTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Input\LocalUserSyncDataAvailable', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Setup\SetupCleanupTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Sysmain\WsSwapAssessmentTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Chkdsk\ProactiveScan', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\PerformanceTrace\RequestTrace', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Flighting\FeatureConfig\UsageDataReceiver', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template Management (Manual)', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Feedback\Siuf\DmClient', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\input\InputSettingsRestoreDataAvailable', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Sustainability\SustainabilityTelemetry', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Flighting\FeatureConfig\ReconcileFeatures', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\ExploitGuard\ExploitGuard MDM policy Refresh', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\BitLocker\BitLocker MDM policy Refresh', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\BitLocker\BitLocker Encrypt All Drives', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Sustainability\PowerGridForecastTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\CloudRestore\Restore', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Input\syncpensettings', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Input\TouchPadSyncDataAvailable', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Input\MouseSyncDataAvailable', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Input\PenSyncDataAvailable', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Speech\SpeechModelDownloadTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\EDP\StorageCardEncryption Task', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\RecoveryEnvironment\VerifyWinRE', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\DiskFootprint\StorageSense', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Shell\ThemesSyncedImageDownload', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Flighting\FeatureConfig\UsageDataReporting', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Flighting\FeatureConfig\UsageDataFlushing', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Flighting\FeatureConfig\BootstrapUsageDataReporting', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Location\Notifications', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Maps\MapsToastTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\RetailDemo\CleanupOfflineContent', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\FileHistory\File History (maintenance mode)', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Data Integrity Scan\Data Integrity Scan for Crash Recovery', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Data Integrity Scan\Data Integrity Scan', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\AppListBackup\Backup', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\CloudRestore\Backup', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\AppListBackup\BackupNonMaintenance', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Diagnosis\Scheduled', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\AppxDeploymentClient\UCPD velocity', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Application Experience\PcaPatchDbTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\DeviceDirectoryClient', operation: deleteFolder}
+  - !schedule: {path: '\Microsoft\Windows\InstallService\ScanForUpdates', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\InstallService\ScanForUpdatesAsUser', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\DiskFootprint\Diagnostics', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Maintenance\WinSAT', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Shell\IndexerAutomaticMaintenance', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Shell\FamilySafetyMonitor', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Shell\FamilySafetyRefreshTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\PI\Sqm-Tasks', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Registry\RegIdleBackup', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\StateRepository\MaintenanceTasks', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\ApplicationData\appuriverifierdaily', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Location\WindowsActionDialog', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\ApplicationData\appuriverifierinstall', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\BrokerInfrastructure\BgTaskRegistrationMaintenanceTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Defrag\ScheduledDefrag', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Device Setup\Metadata Refresh', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\InstallService\SmartRetry', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Management\Provisioning\Cellular', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\PushToInstall\LoginCheck', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Ras\MobilityManager', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\CloudExperienceHost\CreateObjectTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\ApplicationData\DsSvcCleanup', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Application Experience\StartupAppTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Data Integrity Scan\Data Integrity Check And Scan', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\WDI\ResolutionHost', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Windows Error Reporting\QueueReporting', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\SettingSync\BackgroundUploadTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\SettingSync\NetworkStateChangeTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Shell\sSyncedImageDownload', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\RemoteAssistance\RemoteAssistanceTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Wininet\CacheTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Management\Provisioning\Logon', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Printing\PrinterCleanupTask', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Diagnosis\RecommendedTroubleshootingScanner', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticResolver', operation: disable}
+  - !schedule: {path: '\Microsoft\Windows\Application Experience\MareBackup', operation: delete}
+  - !schedule: {path: '\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip', operation: delete}
+  - !schedule: {path: '\Microsoft\Windows\Customer Experience Improvement Program\Consolidator', operation: delete}
+  - !schedule: {path: '\MicrosoftEdgeUpdateTaskMachineCore', operation: delete}
+  - !schedule: {path: '\MicrosoftEdgeUpdateTaskMachineUA', operation: delete}
+#disableservicehostsplit
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control', value: 'SvcHostSplitThresholdInKB', type:  REG_DWORD, data: '4294967295', option: 'deep-opt'}
+#disablesleepstudy
+  - !exec:
+    exe: 'wevtutil.exe'
+    args: 'set-log "Microsoft-Windows-SleepStudy/Diagnostic" /e:false'
+  - !exec:
+    exe: 'wevtutil.exe'
+    args: 'set-log "Microsoft-Windows-Kernel-Processor-Power/Diagnostic" /e:false'
+  - !exec:
+    exe: 'wevtutil.exe'
+    args: 'set-log "Microsoft-Windows-UserModePowerService/Diagnostic" /e:false'
+  - !schedule: {path: '\Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem', operation: disable}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power', value: 'SleepStudyDisabled', type: REG_DWORD, data: '1'}
+#disablesmbbandwidththrottling
+#disablestoragesense
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy', value: '04', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy', value: '01', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\SOFTWARE\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy', value: '01', type: REG_DWORD, data: '0'}
+#gamedvr
+  # 2026-12-29 修复（CS 改分辨率后鼠标错位 / 魔兽争霸3 等老游戏全屏闪退）：
+  # 旧值 DSEBehavior/FSEBehaviorMode/DXGIHonorFSEWindowsCompatible=0 = 把『全屏优化 FSO』固定开启
+  # → Win11 会把全屏游戏当无边框虚拟窗口缩放：游戏分辨率≠桌面分辨率时鼠标坐标映射错位（100% 复现）
+  # 现在全局关闭『全屏优化』：游戏走真正的独占全屏，换分辨率不再错位（重启后生效）
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_FSEBehavior', type: REG_DWORD, data: '2'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_FSEBehaviorMode', type: REG_DWORD, data: '2'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_DSEBehavior', type: REG_DWORD, data: '2'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_HonorUserFSEBehaviorMode', type: REG_DWORD, data: '1'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_DXGIHonorFSEWindowsCompatible', type: REG_DWORD, data: '1'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_EFSEFeatureFlags', type: REG_DWORD, data: '0'}
+#enablewritecache
+  - !ps:
+    command: 'foreach($k in (Get-ChildItem ''Registry::HKLM\SYSTEM\CurrentControlSet\Enum'' -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq ''Device Parameters'' })){ try { $d=$k.PSPath+''\Disk''; if (Test-Path $d) { Set-ItemProperty -Path $d -Name UserWriteCacheSetting -Value 1 -Type DWord -ErrorAction SilentlyContinue; Set-ItemProperty -Path $d -Name CacheIsPowerProtected -Value 1 -Type DWord -ErrorAction SilentlyContinue } } catch {} }'
+    wait: true
+    runas: currentUserElevated
+#optimize ntfs
+  - !exec: {exe: 'fsutil', args: 'behavior set disablelastaccess 1'}
+  - !exec: {exe: 'fsutil', args: 'behavior set disable8dot3 1'}
+  - !exec: {exe: 'fsutil', args: 'behavior set disabledeletenotify 0'}
+  - !exec: {exe: 'fsutil', args: 'behavior set encryptpagingfile 0'}
+  - !exec: {exe: 'fsutil', args: 'behavior set disablecompression 1'}
+  - !exec: {exe: 'fsutil', args: 'behavior set enablenonpagedntfs 1'}
+  - !exec: {exe: 'fsutil', args: 'usn deletejournal /d C:'}
+#gpusettings
+  - !regval: {scope: CurrentUser, path: 'HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences', value: 'DirectXUserGlobalSettings', type:  REG_SZ, data: 'SwapEffectUpgradeEnable=1;'}
+  # 2026-12-29 修正：HwSchMode 1=开 HAGS，2=关；此前『禁用GPU硬件加速』选项写成了 1（反了）→ 改 2
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers', value: 'HwSchMode', type:  REG_DWORD, data: '2', option: 'disable-hwa'}
+#systemresponsiveness
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile', value: 'NoLazyMode', type:  REG_DWORD, data: '1'}
+#w32p
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', type:  REG_DWORD, data: '38', option: 'w32p-38'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', type:  REG_DWORD, data: '36', option: 'w32p-36'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', type:  REG_DWORD, data: '4294918033', option: 'w32p-sigma'}
+#powersavings
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'EnergyEstimationEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'EventProcessorEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'PerfCalculateActualUtilization'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'FxAccountingTelemetryDisabled'
+    data: '1'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'DeepIoCoalescingEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'ThermalTelemetryVerbosity'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'HeteroMultiClassParkingEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'HibernateEnabledDefault'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'SleepstudyAccountingEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'EnableMinimalHiberFile'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'HiberbootEnabled'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters\Device'
+    value: 'IdlePowerMode'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Storage'
+    value: 'StorageD3InModernStandby'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling'
+    value: 'PowerThrottlingOff'
+    data: '1'
+    type: REG_DWORD
+#diskchecking
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\Session Manager', value: 'BootExecute', type: REG_MULTI_SZ, data: 'autocheck autochk /k:C*'}
+#others
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'
+    value: 'FeatureSettings'
+    data: '20186'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'
+    value: 'FeatureSettingsOverride'
+    data: '3'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'
+    value: 'FeatureSettingsOverrideMask'
+    data: '3'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Services\mouhid\Parameters'
+    value: 'DebounceTime'
+    data: '0'
+    type: REG_DWORD
+# =========================
+# Win32优先级全优化 (精简版)
+# =========================
+# --- 前台任务 / 游戏优先级优化 ---
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\PriorityControl', value: 'ForegroundBoost', type: REG_DWORD, data: '1'}
+  # (2026-12-27 移除) ConvertibleSlateMode=26 会让 Windows 把台式机误判成二合一翻转本 → 任务栏多出 24px 透明触控带（拖动被挡/壁纸露缝）
+
+# --- IRQ中断优先级优化 ---
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\PriorityControl', value: 'IRQ0Priority', type: REG_DWORD, data: '3'}
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\PriorityControl', value: 'IRQ8Priority', type: REG_DWORD, data: '3'}
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\PriorityControl', value: 'IRQ16Priority', type: REG_DWORD, data: '2'}
+
+# --- IO优先级优化 ---
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\PriorityControl', value: 'EnableIoPriority', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\SYSTEM\ControlSet001\Control\PriorityControl', value: 'DeepIoCoalescingEnabled', type: REG_DWORD, data: '0'}

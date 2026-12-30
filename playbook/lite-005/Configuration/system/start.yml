@@ -1,0 +1,69 @@
+---
+title: Start
+description: Copies folders/files, and configures some initial settings
+privilege: TrustedInstaller
+actions:
+  
+  - !stage: {status: "初始化"}
+
+    # Prevent annoying notifications during deployment
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance'
+    value: 'Enabled'
+    type: REG_DWORD
+    data: '0'
+
+  - !stage: {status: "优化 PowerShell"}
+  - !shell: {command: 'setx POWERSHELL_TELEMETRY_OPTOUT 1'}
+  - !shell: {command: 'ftype Microsoft.PowerShellScript.1="%windir%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -EP Unrestricted -File "%1" %*'}
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell'
+    value: 'ExecutionPolicy'
+    data: 'Unrestricted'
+    type: REG_SZ
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+    value: 'POWERSHELL_TELEMETRY_OPTOUT'
+    data: '1'
+    type: REG_SZ
+  - !regval: {path: 'HKCR\Microsoft.PowerShellScript.1\Shell', value: '', type:  REG_SZ, data: 'Open'}
+  - !regval: {path: 'HKCR\Microsoft.PowerShellScript.1\Shell\Open\Command', value: '', type:  REG_EXPAND_SZ, data: '"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" "%1"'}
+  - !regval: {path: 'HKCR\Microsoft.PowerShellScript.1\Shell\RunAs', value: 'HasLUAShield', type:  REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\Microsoft.PowerShellScript.1\Shell\RunAs\Command', value: '', type:  REG_EXPAND_SZ, data: '"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" "%1"'}
+  - !regval: {path: 'HKCR\.psm1', value: '', type:  REG_SZ, data: 'Microsoft.PowerShellModule.1'}
+  - !regval: {path: 'HKCR\Microsoft.PowerShellModule.1\Shell', value: '', type:  REG_SZ, data: 'Open'}
+  - !regkey: {path: 'HKCR\.psm1\OpenWithProgids'}
+  - !regkey: {path: 'HKCR\.ps1\OpenWithProgids'}
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ModuleLogging'
+    value: 'EnableModuleLogging'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\PowerShell\ModuleLogging'
+    value: 'EnableModuleLogging'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'
+    value: 'EnableScriptBlockLogging'
+    data: '0'
+    type: REG_DWORD
+  - !regval:
+    path: 'HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'
+    value: 'EnableScriptBlockLogging'
+    data: '0'
+    type: REG_DWORD
+  - !stage: {status: "配置 Intel 电源计划", option: "xos-pow"}
+  - !exec:
+    exeDir: true
+    exe: "xospow.cmd"
+    option: "xos-pow"
+
+  - !stage: {status: "配置 AMD 电源计划", option: "vain-pow"}
+  - !exec:
+    exeDir: true
+    exe: "vainpow.cmd"
+    option: "vain-pow"
+

@@ -1,0 +1,30 @@
+---
+title: Add .nip import to context menu
+actions:
+#nip
+#pow
+  - !regval:
+    path: 'HKCR\.pow'
+    value: ''
+    data: '电源计划'
+    type: REG_SZ
+  - !regval:
+    path: 'HKCR\.pow'
+    value: 'FriendlyTypeName'
+    data: '电源计划'
+    type: REG_SZ
+  - !regval:
+    path: 'HKCR\.pow\DefaultIcon'
+    value: ''
+    data: '%SystemRoot%\System32\powercfg.cpl,-202'
+    type: REG_EXPAND_SZ
+  - !regval:
+    path: 'HKCR\.pow\shell\Import\command'
+    value: ''
+    data: 'powercfg /import "%1"'
+    type: REG_SZ
+  - !regval:
+    path: 'HKLM\SYSTEM\CurrentControlSet\Control\Power'
+    value: 'PlatformAoAcOverride'
+    data: '0'
+    type: REG_DWORD

@@ -1,0 +1,125 @@
+---
+title: APPX
+description: Removal of APPX packages
+privilege: TrustedInstaller
+actions:
+  
+  - !stage: {status: "移除 Appx 软件包"}
+  - !ps:
+    # runas: currentUserElevated
+    wait: true
+    exeDir: true
+    errorAction: Ignore
+    command: >-
+      .\APPX-REMOVER.ps1 -Packages @(
+        'Microsoft.Windows.SecureAssessmentBrowser',
+        'Microsoft.Windows.PeopleExperienceHost',
+        'Microsoft.WindowsCamera',
+        'MicrosoftWindows.Client.WebExperience',
+        'Microsoft.WidgetsPlatformRuntime',
+        'Microsoft.WindowsAlarms',
+        'Microsoft.WindowsMaps',
+        'Microsoft.MicrosoftStickyNotes',
+        'microsoft.windowscommunicationsapps',
+        'Microsoft.People',
+        'Microsoft.BingNews',
+        'Microsoft.BingSearch',
+        'Microsoft.BingWeather',
+        'Microsoft.MicrosoftSolitaireCollection',
+        'Microsoft.WindowsFeedbackHub',
+        'Microsoft.GetHelp',
+        'Microsoft.Getstarted',
+        'Microsoft.Todos',
+        'Microsoft.PowerAutomateDesktop',
+        'Microsoft.549981C3F5F10', # Cortana
+        'MicrosoftCorporationII.QuickAssist',
+        'MicrosoftCorporationII.MicrosoftFamily',
+        'Microsoft.ZuneMusic',
+        'Microsoft.ZuneVideo',
+        'Microsoft.WindowsSoundRecorder',
+        'Clipchamp.Clipchamp',
+        'Microsoft.Whiteboard',
+        'Microsoft.MicrosoftTeamsforSurfaceHub',
+        'MicrosoftCorporationII.MailforSurfaceHub',
+        'Microsoft.MicrosoftPowerBIForWindows',
+        'Microsoft.SkypeApp',
+        'Microsoft.MicrosoftOfficeHub',
+        'Microsoft.Office.Excel',
+        'Microsoft.Office.PowerPoint',
+        'Microsoft.Office.Word',
+        'Microsoft.Office.OneNote',
+        'Microsoft.OutlookForWindows',
+        'SpotifyAB.SpotifyMusic',
+        'OutlookPWA',
+        'Flipgrid',
+        'Microsoft.Microsoft3DViewer',
+        'Microsoft.Advertising',
+        'MixedReality.Portal',
+        'Microsoft.MSPaint', # Paint 3D
+        'MicrosoftTeams',
+        'MSTeams', # New Teams
+        'Microsoft.StartExperiencesApp'
+      )
+
+  - !storeapp: {name: 'MicrosoftWindows.Client.CoreAI*', type: family}
+  - !storeapp: {name: '*Livtop*', type: family}
+  - !storeapp: {name: '*InpApp*', type: family}
+  - !storeapp: {name: '*Speion*', type: family}
+  - !storeapp: {name: '*Voiess*', type: family}
+  - !storeapp: {name: '*Filons*', type: family}
+  - !storeapp: {name: '*Edge.GameAssist*', type: family}
+  - !storeapp: {name: '*VisualAssist*', type : app}
+  - !storeapp: {name: '*Global.WindowsMigration*', type : app}
+  - !storeapp: {name: '*Global.TwinSxS*', type : app}
+
+  - !stage: {status: "移除“照片”应用"}
+  - !ps:
+    option: "remove-appx-photos"
+    wait: true
+    exeDir: true
+    errorAction: Ignore
+    command: >-
+      .\APPX-REMOVER.ps1 -Packages 'Microsoft.Windows.Photos'
+
+  - !stage: {status: "移除“开发人员主页”", option: "remove-appx-devhome"}
+  - !ps:
+    option: "remove-appx-devhome"
+    wait: true
+    exeDir: true
+    errorAction: Ignore
+    command: >-
+      .\APPX-REMOVER.ps1 -Packages 'Microsoft.Windows.DevHome'
+    
+  - !stage: {status: "移除 Xbox 应用", option: "remove-appx-xbox"}
+  - !ps:
+    option: "remove-appx-xbox"
+    wait: true
+    exeDir: true
+    errorAction: Ignore
+    command: >-
+      .\APPX-REMOVER.ps1 -Packages @(
+        'Microsoft.Xbox',
+        'Microsoft.XboxApp', 
+        'Microsoft.GamingApp',
+        'Microsoft.XboxGameCallableUI'
+      )
+  - !storeapp: {name: 'Microsoft.XboxGameCallableUI*', type: family, option: "remove-appx-xbox"}
+
+  - !regval: {path: 'HKCR\ms-gamebar', value: '', type: REG_SZ, data: 'URL:ms-gamebar', option: "remove-appx-xbox"}
+  - !regval: {path: 'HKCR\ms-gamebar', value: 'URL Protocol', type: REG_SZ, data: '', option: "remove-appx-xbox"}
+  - !regkey: {path: 'HKCR\ms-gamebar\shell\open\command', operation: add, option: "remove-appx-xbox"}
+  - !regval: {path: 'HKCR\ms-gamebar', value: '', type: REG_SZ, data: '%SystemRoot%\System32\systray.exe', option: "remove-appx-xbox"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\GameBar', value: 'ShowStartupPanel', type: REG_DWORD, data: '0', option: "remove-appx-xbox"}
+
+  - !stage: {status: "移除“你的手机”", option: "remove-appx-yourphone"}
+  - !ps:
+    option: "remove-appx-yourphone"
+    wait: true
+    exeDir: true
+    errorAction: Ignore
+    command: >-
+      .\APPX-REMOVER.ps1 -Packages @(
+        'Microsoft.YourPhone',
+        'MicrosoftWindows.CrossDevice'
+      )
+  

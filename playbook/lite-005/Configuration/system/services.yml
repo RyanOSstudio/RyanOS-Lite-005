@@ -1,0 +1,102 @@
+﻿---
+title: Services and Drivers
+actions:
+  - !stage: {status: '创建 Win 服务备份'}
+  - !ps:
+    command: >-
+      .\BACKUP.ps1 -FilePath """$([Environment]::GetFolderPath('Windows'))\RExtra\WinServices.reg"""
+    wait: true
+    exeDir: true
+  - !stage: {status: '配置驱动&服务'}
+  # 还原 Windows 默认（旧版本曾禁用 主题/传感器 服务 → 需显式恢复并启动，否则壁纸/主题/电源设置页面失效）
+  - !svc: {name: 'themes', operation: change, startup: 2}
+  - !svc: {name: 'themes', operation: start}
+  - !svc: {name: 'SensorService', operation: change, startup: 3}
+  - !svc: {name: 'SensorService', operation: start}
+  - !svc: {name: 'SensrSvc', operation: change, startup: 3}
+  - !svc: {name: 'SensrSvc', operation: start}
+  - !svc: {name: 'SensorDataService', operation: change, startup: 3}
+  - !svc: {name: 'SensorDataService', operation: start}
+  # 还原：旧版 ConvertibleSlateMode=26 造成的“二合一误判” → 删掉这个值 + 删 HKCU 的 TabletTip 标记（否则任务栏留 24px 透明触控带）
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'ConvertibleSlateMode', operation: delete}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\TabletTip\ConvertibleSlateModeChanged', value: 'ConvertibleSlateModeChanged', operation: delete}
+  - !shell:
+    command: 'PowerShell.exe -NoProfile -ExecutionPolicy Bypass -File ".\RESTORE-WINUPDATE.ps1"'
+    exeDir: true
+    timeout: 180000
+    ignoreErrors: true
+  - !svc: {name: 'BDESVC', operation: change, startup: 4}
+  - !svc: {name: 'lfsvc', operation: change, startup: 4}
+  - !svc: {name: 'UCPD', operation: change, startup: 4}
+  - !svc: {name: 'ShellHWDetection', operation: change, startup: 4}
+  - !svc: {name: 'Beep', operation: change, startup: 4}
+  - !svc: {name: 'CloudIdSvc', operation: change, startup: 4}
+  - !svc: {name: 'WPCMonSvc', operation: change, startup: 4}
+  - !svc: {name: 'MapsBroker', operation: change, startup: 4}
+  - !svc: {name: 'CloudBackupRestoreSvc', operation: change, startup: 4}
+  - !svc: {name: 'fhsvc', operation: change, startup: 4}
+  - !svc: {name: 'semgrsvc', operation: change, startup: 4}
+  - !svc: {name: 'wisvc', operation: change, startup: 4}
+
+    # Network
+  - !svc: {name: 'xblauthmanager', operation: change, startup: 4, option: "remove-appx-xbox"}
+  - !svc: {name: 'xblgamesave', operation: change, startup: 4, option: "remove-appx-xbox"}
+  - !svc: {name: 'xboxgipsvc', operation: change, startup: 4, option: "remove-appx-xbox"}
+  - !svc: {name: 'xboxnetapisvc', operation: change, startup: 4, option: "remove-appx-xbox"}
+  - !svc: {name: 'BcastDVRUserService', operation: change, startup: 4, option: "remove-appx-xbox"}
+
+    # Powersavings
+  - !svc: {name: 'acpipagr', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'GpuEnergyDrv', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'AcpiPmi', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'PRM', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'acpitime', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'bam', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'dam', operation: change, startup: 4, option: "acpi-opt"}
+  - !svc: {name: 'WmiAcpi', operation: change, startup: 4, option: "acpi-opt"}
+
+    # Printing
+
+    # Telemetry / reporting
+  - !svc: {name: 'Telemetry', operation: change, startup: 4}
+  - !svc: {name: 'WdiSystemHost', operation: change, startup: 4}
+  - !svc: {name: 'WdiServiceHost', operation: change, startup: 4}
+  - !svc: {name: 'troubleshootingsvc', operation: change, startup: 4}
+  - !svc: {name: 'diagnosticshub.standardcollector.service', operation: change, startup: 4}
+  - !svc: {name: 'diagsvc', operation: change, startup: 4}
+  - !svc: {name: 'intelpmt', operation: change, startup: 4}
+  - !svc: {name: 'pla', operation: change, startup: 4}
+  - !svc: {name: 'wmiApSrv', operation: change, startup: 4}
+  - !svc: {name: 'WerSvc', operation: change, startup: 4}
+  - !svc: {name: 'svsvc', operation: change, startup: 4}
+  - !svc: {name: 'diagtrack', operation: change, startup: 4}
+  - !svc: {name: 'wercplsupport', operation: change, startup: 4}
+  - !svc: {name: 'kdnic', operation: change, startup: 4}
+  - !svc: {name: 'Wecsvc', operation: change, startup: 4}
+  - !svc: {name: 'pcasvc', operation: change, startup: 4}
+  - !svc: {name: 'DSSvc', operation: change, startup: 4}
+  - !svc: {name: 'WMPNetworkSvc', operation: change, startup: 4}
+  - !svc: {name: 'WwanSvc', operation: change, startup: 4}
+  - !svc: {name: 'SharedAccess', operation: change, startup: 4}
+  - !svc: {name: 'TabletInputService', operation: change, startup: 4}
+  - !svc: {name: 'Fax', operation: change, startup: 4}
+  - !svc: {name: 'HomeGroupProvider', operation: change, startup: 4}
+  - !svc: {name: 'HomeGroupListener', operation: change, startup: 4}
+  - !svc: {name: 'MessagingService', operation: change, startup: 4}
+  - !svc: {name: 'PimIndexMaintenanceSvc', operation: change, startup: 4}
+  - !svc: {name: 'WalletService', operation: change, startup: 4}
+  - !svc: {name: 'dmwappushservice', operation: change, startup: 4}
+
+
+  # 立即停止已禁用的服务：部署完即可看到进程/句柄下降（重启后也不会再自启）
+  # 注：不含 dusmsvc（数据使用服务，陪玩查挂需要）；xbox/ACPI 类按选项开关，不在强制停止列表
+  - !ps:
+    command: >-
+      $svcs = 'WMPNetworkSvc','WwanSvc','SharedAccess','TabletInputService','Fax','HomeGroupProvider','HomeGroupListener','MessagingService','PimIndexMaintenanceSvc','WalletService','dmwappushservice','BDESVC','lfsvc','UCPD','ShellHWDetection','Beep','CloudIdSvc','WPCMonSvc','MapsBroker','CloudBackupRestoreSvc','fhsvc','semgrsvc','wisvc','Telemetry','WdiSystemHost','WdiServiceHost','troubleshootingsvc','diagnosticshub.standardcollector.service','diagsvc','intelpmt','pla','wmiApSrv','WerSvc','svsvc','diagtrack','wercplsupport','kdnic','Wecsvc','pcasvc','DSSvc'; $jobs = foreach ($s in $svcs) { Start-Job -ArgumentList $s -ScriptBlock { param($n) Stop-Service -Name $n -Force -ErrorAction SilentlyContinue } }; $null = Wait-Job -Job $jobs -Timeout 25; Remove-Job -Job $jobs -Force -ErrorAction SilentlyContinue
+    wait: true
+    ignoreErrors: true
+
+
+  - !exec: {exe: 'DISM.exe', args: '/Online /Disable-Feature /FeatureName:"Printing-PrintToPDFServices-Features" /NoRestart', ignoreErrors: true}
+  - !exec: {exe: 'DISM.exe', args: '/Online /Disable-Feature /FeatureName:"Printing-Foundation-Features" /NoRestart', ignoreErrors: true}
+  - !exec: {exe: 'DISM.exe', args: '/Online /Disable-Feature /FeatureName:"Printing-Foundation-InternetPrinting-Client" /NoRestart', ignoreErrors: true}

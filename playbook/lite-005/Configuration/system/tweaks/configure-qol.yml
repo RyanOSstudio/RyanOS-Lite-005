@@ -1,0 +1,396 @@
+﻿---
+title: Configure Qol
+actions:
+#disable-startup-and-menu-delay
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize'
+    value: 'StartupDelayInMSec'
+    data: '0'
+    type: REG_DWORD
+    option: 'deep-opt'
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+    value: 'DelayedDesktopSwitchTimeout'
+    data: '0'
+    type: REG_DWORD
+    option: 'deep-opt'
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Control Panel\Desktop'
+    value: 'MenuShowDelay'
+    data: '0'
+    type: REG_SZ
+#configure-context-menus
+#restoreold
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32', value: '', type: REG_SZ, data: ''}
+#takeown
+  - !regkey: {path: 'HKCR\*\shell\runas'}
+  - !regval: {path: 'HKCR\*\shell\runas', value: '', type: REG_SZ, data: '管理员取得所有权'}
+  - !regval: {path: 'HKCR\*\shell\runas', value: 'HasLUAShield', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\*\shell\runas', value: 'NoWorkingDirectory', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\*\shell\runas', value: 'Position', type: REG_SZ, data: 'middle'}
+  - !regval: {path: 'HKCR\*\shell\runas\command', value: '', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" && icacls "%1" /grant *S-1-3-4:F /c /l'}
+  - !regval: {path: 'HKCR\*\shell\runas\command', value: 'IsolatedCommand', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" && icacls "%1" /grant *S-1-3-4:F /c /l'}
+  - !regkey: {path: 'HKCR\Directory\shell\runas'}
+  - !regval: {path: 'HKCR\Directory\shell\runas', value: '', type: REG_SZ, data: '管理员取得所有权'}
+  - !regval: {path: 'HKCR\Directory\shell\runas', value: 'AppliesTo', type: REG_SZ, data: 'NOT (System.ItemPathDisplay:="C:\Users" OR System.ItemPathDisplay:="C:\ProgramData" OR System.ItemPathDisplay:="C:\Windows" OR System.ItemPathDisplay:="C:\Windows\System32" OR System.ItemPathDisplay:="C:\Program Files" OR System.ItemPathDisplay:="C:\Program Files (x86)")'}
+  - !regval: {path: 'HKCR\Directory\shell\runas', value: 'HasLUAShield', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\Directory\shell\runas', value: 'NoWorkingDirectory', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\Directory\shell\runas', value: 'Position', type: REG_SZ, data: 'middle'}
+  - !regval: {path: 'HKCR\Directory\shell\runas\command', value: '', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" /r /d y && icacls "%1" /grant *S-1-3-4:F /t /c /l /q'}
+  - !regval: {path: 'HKCR\Directory\shell\runas\command', value: 'IsolatedCommand', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" /r /d y && icacls "%1" /grant *S-1-3-4:F /t /c /l /q'}
+  - !regkey: {path: 'HKCR\dllfile\shell\runas'}
+  - !regval: {path: 'HKCR\dllfile\shell\runas', value: '', type: REG_SZ, data: '管理员取得所有权'}
+  - !regval: {path: 'HKCR\dllfile\shell\runas', value: 'HasLUAShield', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\dllfile\shell\runas', value: 'NoWorkingDirectory', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\dllfile\shell\runas', value: 'Position', type: REG_SZ, data: 'middle'}
+  - !regval: {path: 'HKCR\dllfile\shell\runas\command', value: '', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" && icacls "%1" /grant *S-1-3-4:F /c /l'}
+  - !regval: {path: 'HKCR\dllfile\shell\runas\command', value: 'IsolatedCommand', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" && icacls "%1" /grant *S-1-3-4:F /c /l'}
+  - !regkey: {path: 'HKCR\exefile\shell\runas'}
+  - !regval: {path: 'HKCR\exefile\shell\runas', value: 'HasLUAShield', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\exefile\shell\runas\command', value: '', type: REG_SZ, data: '"%1" %*'}
+  - !regval: {path: 'HKCR\exefile\shell\runas\command', value: 'IsolatedCommand', type: REG_SZ, data: '"%1" %*'}
+#casttodevice
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked'
+    value: '{7AD84985-87B4-4a16-BE58-8B72A5B390F7}'
+    data: ''
+    type: REG_SZ
+#extractall
+  - !regkey: {path: 'HKCR\CompressedFolder\ShellEx\ContextMenuHandlers\{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.zip\ShellEx\ContextMenuHandlers\{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}'}
+#giveaccessto
+  - !regkey: {path: 'HKCR\*\shellex\ContextMenuHandlers\Sharing'}
+  - !regkey: {path: 'HKCR\Directory\Background\shellex\ContextMenuHandlers\Sharing'}
+  - !regkey: {path: 'HKCR\Directory\shellex\ContextMenuHandlers\Sharing'}
+  - !regkey: {path: 'HKCR\Drive\shellex\ContextMenuHandlers\Sharing'}
+  - !regkey: {path: 'HKCR\LibraryFolder\background\shellex\ContextMenuHandlers\Sharing'}
+  - !regkey: {path: 'HKCR\UserLibraryFolder\shellex\ContextMenuHandlers\Sharing'}
+#includeinlibrary
+  - !regkey: {path: 'HKCR\Folder\ShellEx\ContextMenuHandlers\Library Location'}
+#mapnetworkdevicenetworkdrive
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'
+    value: 'NoNetConnectDisconnect'
+    data: '1'
+    type: REG_DWORD
+  - !regval:
+    scope: CurrentUser
+    path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'
+    value: 'NoNetConnectDisconnect'
+    data: '1'
+    type: REG_DWORD
+#newrtf
+  - !regkey: {path: 'HKCR\.rtf\ShellNew'}
+#paint3D
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.3mf\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.bmp\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.fbx\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.gif\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.jfif\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.jpe\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.jpeg\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.jpg\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.png\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.tif\Shell\3D Edit'}
+  - !regkey: {path: 'HKCR\SystemFileAssociations\.tiff\Shell\3D Edit'}
+#pintohome
+  - !regkey: {path: 'HKEY_CLASSES_ROOT\*\shell\pintohomefile'}
+  - !regkey: {path: 'HKCR\Folder\shell\pintohome'}
+#previousversions
+  - !regkey: {path: 'HKCR\AllFilesystemObjects\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}'}
+  - !regkey: {path: 'HKCR\CLSID\{450D8FBA-AD25-11D0-98A8-0800361B1103}\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}'}
+  - !regkey: {path: 'HKCR\Directory\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}'}
+  - !regkey: {path: 'HKCR\Drive\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}'}
+#print
+  - !regkey: {path: 'HKCR\SystemFileAssociations\image\shell\print'}
+  - !regkey: {path: 'HKCR\batfile\shell\print'}
+  - !regkey: {path: 'HKCR\fonfile\shell\print'}
+  - !regkey: {path: 'HKCR\cmdfile\shell\print'}
+  - !regkey: {path: 'HKCR\htmlfile\shell\print'}
+  - !regkey: {path: 'HKCR\JSEFile\Shell\Print'}
+  - !regkey: {path: 'HKCR\otffile\shell\print'}
+  - !regkey: {path: 'HKCR\pfmfile\shell\print'}
+  - !regkey: {path: 'HKCR\regfile\shell\print'}
+  - !regkey: {path: 'HKCR\ttcfile\shell\print'}
+  - !regkey: {path: 'HKCR\ttffile\shell\print'}
+  - !regkey: {path: 'HKCR\VBEFile\Shell\Print'}
+  - !regkey: {path: 'HKCR\VBSFile\Shell\Print'}
+  - !regkey: {path: 'HKCR\WSFFile\Shell\Print'}
+#share
+  - !regkey: {path: 'HKCR\*\shellex\ContextMenuHandlers\ModernSharing'}
+  - !regkey: {path: 'HKCR\AllFilesystemObjects\shellex\ContextMenuHandlers\ModernSharing'}
+#troubleshooting
+  - !regval:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked'
+    value: '{1d27f844-3a1f-4410-85ac-14651078412d}'
+    data: ''
+    type: REG_SZ
+  - !regval:
+    path: 'HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked'
+    value: '{1d27f844-3a1f-4410-85ac-14651078412d}'
+    data: ''
+    type: REG_SZ
+#restore-windows-photo-viewer-all-users
+  - !regval: {path: 'HKCR\Applications\photoviewer.dll\shell\open', value: 'MuiVerb', type: REG_SZ, data: '@photoviewer.dll,-3043', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\Applications\photoviewer.dll\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\Applications\photoviewer.dll\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Bitmap', value: 'ImageOptionFlags', type: REG_DWORD, data: '1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Bitmap', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll,-3056', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Bitmap\DefaultIcon', value: '', type: REG_SZ, data: '%SystemRoot%\System32\imageres.dll,-70', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Bitmap\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Bitmap\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\Applications\photoviewer.dll\shell\print', value: 'NeverDefault', type: REG_SZ, data: '', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\Applications\photoviewer.dll\shell\print\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\Applications\photoviewer.dll\shell\print\DropTarget', value: 'Clsid', type: REG_SZ, data: '{60fd46de-f830-4894-a628-6fa81bc0190d}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF', value: 'EditFlags', type: REG_DWORD, data: '65536', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF', value: 'ImageOptionFlags', type: REG_DWORD, data: '1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll,-3055', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF\DefaultIcon', value: '', type: REG_SZ, data: '%SystemRoot%\System32\imageres.dll,-72', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.JFIF\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg', value: 'EditFlags', type: REG_DWORD, data: '65536', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg', value: 'ImageOptionFlags', type: REG_DWORD, data: '1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll,-3055', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg\DefaultIcon', value: '', type: REG_SZ, data: '%SystemRoot%\System32\imageres.dll,-72', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Jpeg\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Gif', value: 'ImageOptionFlags', type: REG_DWORD, data: '1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Gif', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll,-3057', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Gif\DefaultIcon', value: '', type: REG_SZ, data: '%SystemRoot%\System32\imageres.dll,-83', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Gif\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Gif\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Png', value: 'ImageOptionFlags', type: REG_DWORD, data: '1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Png', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll,-3057', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Png\DefaultIcon', value: '', type: REG_SZ, data: '%SystemRoot%\System32\imageres.dll,-71', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Png\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Png\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Wdp', value: 'EditFlags', type: REG_DWORD, data: '65536', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Wdp', value: 'ImageOptionFlags', type: REG_DWORD, data: '1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Wdp\DefaultIcon', value: '', type: REG_SZ, data: '%SystemRoot%\System32\wmphoto.dll,-400', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Wdp\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Wdp\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\PhotoViewer.FileAssoc.Wdp\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\SystemFileAssociations\image\shell\Image Preview\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1', option: "remove-appx-photos"}
+  - !regval: {path: 'HKCR\SystemFileAssociations\image\shell\Image Preview\DropTarget', value: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}', type: REG_SZ, data: '', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities', value: 'ApplicationDescription', type: REG_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3069', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities', value: 'ApplicationName', type: REG_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3009', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.cr2', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jpg', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Jpeg', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.wdp', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Wdp', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jfif', type: REG_SZ, data: 'PhotoViewer.FileAssoc.JFIF', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.dib', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Bitmap', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.png', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Png', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jxr', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Wdp', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.bmp', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Bitmap', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jpe', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Jpeg', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jpeg', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Jpeg', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.gif', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Gif', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.tif', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.tiff', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.jpg', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.jpeg', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.gif', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.png', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.bmp', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.tiff', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Classes\.ico', value: '', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff', option: "remove-appx-photos"}
+#configure-deprovisioned-apps
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.549981C3F5F10_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.549981C3F5F10_8wekyb3d8bbwe', operation: add}
+ 
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.BingNews_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.BingWeather_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.ECApp_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.GetHelp_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Getstarted_8wekyb3d8bbwe', operation: add}
+  # -------> EdgeChromium, Edge Legacy, DevToolsClient - Still gets reinstalled after installing Windows Updates
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.People_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.PowerAutomateDesktop_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Todos_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Windows.Apprep.ChxApp_cw5n1h2txyewy', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Windows.PeopleExperienceHost_cw5n1h2txyewy', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Windows.Photos_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Windows.SecureAssessmentBrowser_cw5n1h2txyewy', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsAlarms_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsCamera_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsMaps_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.ZuneMusic_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.ZuneVideo_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\microsoft.windowscommunicationsapps_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Advertising.Xaml_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Microsoft3DViewer_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MixedReality.Portal_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MSPaint_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Paint_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsNotepad_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\clipchamp.clipchamp_yxz26nhyzhsrt', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.SecHealthUI_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsCalculator_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MicrosoftCorporationII.QuickAssist_8wekyb3d8bbwe', operation: add}
+    # === Surface Hub Apps / Team edition
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MicrosoftCorporationII.MicrosoftFamily_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Whiteboard_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\microsoft.microsoftskydrive_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftTeamsforSurfaceHub_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MicrosoftCorporationII.MailforSurfaceHub_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftPowerBIForWindows_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.SkypeApp_kzf8qxf38zg5c', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Office.OneNote_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Office.Excel_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Office.PowerPoint_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Office.Word_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Windows.DevHome_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.OutlookForWindows_8wekyb3d8bbwe', operation: add}
+  - !regkey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MSTeams_8wekyb3d8bbwe', operation: add}
+#notepad
+  - !regval {path: 'HKCR\Microsoft.PowerShellScript.1\Shell\Edit\Command', value: '', type: REG_SZ, data: '"C:\Windows\System32\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.txt', value: 'Content Type', type: REG_SZ, data: 'text/plain'}
+  - !regval {path: 'HKCR\.txt', value: 'PerceivedType', type: REG_SZ, data: 'text'}
+  - !regval {path: 'HKCR\.txt', value: '', type: REG_SZ, data: 'txtfile'}
+  - !regval {path: 'HKCR\.txt\PersistentHandler', value: '', type: REG_SZ, data: ''}
+  - !regval {path: 'HKCR\.txt\ShellNew', value: 'ItemName', type: REG_EXPAND_SZ, data: '@%SystemRoot%\system32\notepad.exe,-470'}
+  - !regval {path: 'HKCR\.txt\ShellNew', value: 'NullFile', type: REG_SZ, data: ''}
+  - !regval {path: 'HKCR\cmdfile\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\inffile', value: '', type: REG_SZ, data: 'Setup Information'}
+  - !regval {path: 'HKCR\inffile', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%SystemRoot%\System32\setupapi.dll,-2000'}
+  - !regval {path: 'HKCR\inffile\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\inffile\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\Applications\notepad.exe\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\Applications\notepad.exe\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\regfile', value: '', type: REG_SZ, data: 'Registration Entries'}
+  - !regval {path: 'HKCR\regfile', value: 'EditFlags', type: REG_DWORD, data: '1048576'}
+  - !regval {path: 'HKCR\regfile', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%SystemRoot%\regedit.exe,-309'}
+  - !regval {path: 'HKCR\regfile\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\regedit.exe,1'}
+  - !regval {path: 'HKCR\regfile\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\SystemFileAssociations\text\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\SystemFileAssociations\text\shell\edit', value: 'Extended', type: REG_SZ, data: ''}
+  - !regval {path: 'HKCR\SystemFileAssociations\text\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\SystemFileAssociations\text\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\txtfile', value: '', type: REG_SZ, data: 'Text Document'}
+  - !regval {path: 'HKCR\txtfile', value: 'EditFlags', type: REG_DWORD, data: '2162688'}
+  - !regval {path: 'HKCR\txtfile', value: 'FriendlyTypeName', type: REG_EXPAND_SZ, data: '@%SystemRoot%\system32\notepad.exe,-469'}
+  - !regval {path: 'HKCR\txtfile\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\txtfile\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\VBSFile\Shell\Edit\Command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\VBEFile\Shell\Edit\Command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\scriptletfile\Shell\Open', value: '', type: REG_SZ, data: '&Open'}
+  - !regval {path: 'HKCR\scriptletfile\Shell\Open\command', value: '', type: REG_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\JSEFile\Shell\Edit\Command', value: '', type: REG_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\JSFile\Shell\Edit\Command', value: '', type: REG_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\Windows.XamlDocument\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\Windows.Xbap\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\WSFFile\Shell\Edit\Command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\inifile', value: '', type: REG_SZ, data: 'Configuration Settings'}
+  - !regval {path: 'HKCR\inifile', value: 'EditFlags', type: REG_DWORD, data: '2097152'}
+  - !regval {path: 'HKCR\inifile', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\inifile\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\inifile\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\batfile\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.inf', value: '', type: REG_SZ, data: 'inffile'}
+  - !regval {path: 'HKCR\.ini', value: 'PerceivedType', type: REG_SZ, data: 'text'}
+  - !regval {path: 'HKCR\.ini', value: '', type: REG_SZ, data: 'inifile'}
+  - !regval {path: 'HKCR\.JSE', value: '', type: REG_SZ, data: 'JSEFile'}
+  - !regval {path: 'HKCR\.js', value: '', type: REG_SZ, data: 'JSFile'}
+  - !regval {path: 'HKCR\.log', value: '', type: REG_SZ, data: 'inifile'}
+  - !regval {path: 'HKCR\.scp', value: '', type: REG_SZ, data: 'JSEFile'}
+  - !regval {path: 'HKCR\.wtx', value: '', type: REG_SZ, data: 'JSFile'}
+  - !regval {path: 'HKCR\.xbap', value: '', type: REG_SZ, data: 'Windows.Xbap'}
+  - !regval {path: 'HKCR\.xaml', value: '', type: REG_SZ, data: 'Windows.XamlDocument'}
+  - !regval {path: 'HKCR\.cfg\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.cfg', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.cfg\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\.xml\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.xml\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.xml', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.csv\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.csv\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.csv', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.config\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.config', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.config\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\.info\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.info', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.info\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\.manifest\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.manifest', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.manifest\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\.md\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.md\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.md', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.yml\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.yml\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.yml', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.html\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.html\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.html', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.htm\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.htm\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.htm', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.conf\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.conf', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {path: 'HKCR\.conf\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-69'}
+  - !regval {path: 'HKCR\.json\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\system32\imageres.dll,-102'}
+  - !regval {path: 'HKCR\.json\shell\edit\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemRoot%\notepad.exe" "%1"'}
+  - !regval {path: 'HKCR\.json', value: 'FriendlyTypeName', type: REG_SZ, data: '@shell32.dll,-10151'}
+  - !regval {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Notepad', value: 'ShowStoreBanner', type: REG_DWORD, data: '0'}
+  - !regval {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Notepad', value: 'fWrapAround', type: REG_DWORD, data: '1'}
+#audio
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Multimedia\Audio', value: 'UserDuckingPreference', type: REG_DWORD, data: '3'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Multimedia\Audio\DeviceCpl', value: 'ShowHiddenDevices', type: REG_DWORD, data: '1'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Multimedia\Audio\DeviceCpl', value: 'ShowDisconnectedDevices', type: REG_DWORD, data: '1'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Multimedia\Audio\DeviceCpl', value: 'VolumeUnits', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SYSTEM\CurrentControlSet\Services\1394ohci', value: 'Start', type: REG_DWORD, data: '3'}
+#microsoft-store
+    # === Turn off Automatic Download and Install of updates - Disabled
+  - !regval: {path: 'HKLM\Software\Policies\Microsoft\WindowsStore', value: 'AutoDownload', type: REG_DWORD, data: '4'}
+    # === Turn off the offer to update to the latest version of Windows - Enabled
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Policies\Microsoft\WindowsStore', value: 'DisableOSUpgrade', type: REG_DWORD, data: '1'}
+  - !regval: {path: 'HKLM\Software\Policies\Microsoft\WindowsStore', value: 'DisableOSUpgrade', type: REG_DWORD, data: '1'}
+#teams
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Communications', value: 'ConfigureChatAutoInstall', type: REG_DWORD, data: '0'}
+#uac
+    # ------> Main switch for User Account Control (UAC)
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'EnableLUA', type: REG_DWORD, data: '0'}
+    # === Detect application installations and prompt for elevation - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'EnableInstallerDetection', type: REG_DWORD, data: '0'}
+    # === Switch to the secure desktop when prompting for elevation - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'PromptOnSecureDesktop', type: REG_DWORD, data: '0'}
+    # === Only elevate UIAccess applications that are installed in secure locations - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'EnableSecureUIAPaths', type: REG_DWORD, data: '0'}
+    # === Behavior of the elevation prompt for administrators in Admin Approval Mode - Elevate without prompting
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'ConsentPromptBehaviorAdmin', type: REG_DWORD, data: '0'}
+    # === Allow UIAccess applications to prompt for elevation without using the secure desktop - Enabled
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'EnableUIADesktopToggle', type: REG_DWORD, data: '0'}
+    # === Only elevate executables that are signed and validated - Disabled
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'ValidateAdminCodeSignatures', type: REG_DWORD, data: '0'}
+
+# OneDrive workaround
+  - !regval: {path: 'HKLM\Software\Policies\Microsoft\Windows\OneDrive', value: 'DisableFileSyncNGSC', operation: delete}
+
+#gamebar
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\GameBar', value: 'AllowAutoGameMode', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\GameBar', value: 'AutoGameModeEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\GameBar', value: 'GamePanelStartupTipIndex', type: REG_DWORD, data: '3'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\GameBar', value: 'ShowStartupPanel', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\GameBar', value: 'UseNexusForGameBarEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR', value: 'AppCaptureEnabled', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\System\GameConfigStore', value: 'GameDVR_Enabled', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR', value: 'AllowGameDVR', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR', value: 'value', type: REG_DWORD, data: '0'}
+  - !regval: {scope: CurrentUser, path: 'HKCU\Software\Microsoft\GameBar', value: 'UseNexusForGameBarEnabled', type: REG_DWORD, data: '0', option: "deep-opt"}
+  - !regval: {path: 'HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter', value: 'ActivationType', type: REG_DWORD, data: '0'}
+  - !regval: {path: 'HKCR\ms-gamebar', value: '', type: REG_SZ, data: 'URL:ms-gamebar'}
+  - !regval: {path: 'HKCR\ms-gamebar', value: 'URL Protocol', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\ms-gamebar', value: 'NoOpenWith', type: REG_SZ, data: ''}
+  - !regval: {path: 'HKCR\ms-gamebar\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%WINDIR%\System32\systray.exe'}

@@ -1,0 +1,34 @@
+---
+title: scripts
+description: Run some RyanOS scripts
+privilege: TrustedInstaller
+actions:
+
+  - !stage: {status: "应用其他调整"}
+  - !ps:
+    command: '.\DISABLEPNP.ps1 -Opt'
+    exeDir: true
+    wait: true
+
+  - !ps:
+    command: '.\DISABLEPNP.ps1 -Deepopt'
+    exeDir: true
+    wait: true
+    option: 'deep-opt'
+
+  - !ps:
+    command: '.\DISABLEPNP.ps1 -Acpiopt'
+    exeDir: true
+    wait: true
+    option: 'acpi-opt'
+
+  - !shell:
+    exeDir: true
+    command: '"deepopt.cmd" /silent'
+    option: 'deep-opt'
+
+  - !shell:
+    command: 'label C:Ryan >NUL 2>&1'
+    exeDir: true
+    wait: true
+
