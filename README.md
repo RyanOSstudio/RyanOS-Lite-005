@@ -33,8 +33,6 @@ RyanOS 最新部署器（黑白线条版 UI）与 Lite005 剧本的公开源码�
 4. `playbook/lite-005/Executables/STARTMENU.cmd` 里遗留的旧 hive 前缀两处已改为引擎实际使用的 `RYU_Hive_`（见 `PUBLIC-SOURCE-NOTES.md`）。
 5. 删除了引擎里来自上游的旧 `.gitignore`（含旧项目名引用，且与本仓库无关）。
 
-**不要在公开仓库中提交真实密钥。** 如果你要在本地还原可运行的完整版，请使用本地私有源码/构建资源，不要把 `RySeal.cs` 原文件或 `.ryan` 解密材料加入 Git。
-
 ## 许可与来源
 
 - `engine/ryan-engine/LICENSE.md` 是 **MIT License（Copyright (c) Ameliorated LLC）**，并已说明本项目是在该 MIT 开源引擎基础上二次开发，必须保留原版权声明与许可声明；请阅读 `engine/ryan-engine/README.md` 的“许可与来源”。
