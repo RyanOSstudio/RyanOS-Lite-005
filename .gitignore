@@ -1,0 +1,33 @@
+# Build outputs / local artifacts (not part of this source snapshot)
+bin/
+obj/
+out/
+publish/
+发布/
+dist/
+*.user
+*.suo
+*.pdb
+*.log
+*.exe
+*.dll
+*.msi
+*.msixbundle
+*.7z
+*.zip
+*.rar
+*.img
+payload*.bin
+
+# Local-only resources and secrets — never commit these
+构建资源/
+build-resources/
+build-assets/
+secrets/
+*.key
+*.pfx
+*.pem
+.env
+RySeal.private.cs
+RySeal.local.cs
+*.secret
